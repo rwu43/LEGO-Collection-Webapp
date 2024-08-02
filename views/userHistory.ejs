@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lego Collection</title>
+    <link rel="stylesheet" href="/css/main.css" />
+
+</head>
+<body tabindex="-1">
+
+    <div class="hero bg-base-200 rounded-lg p-6">
+        <div class="hero-content text-center ">
+          <div class="max-w-md">
+            <h1 class="text-5xl font-bold">User history</h1>
+  
+            <p class="py-6">The last 8 times of logins.</p>
+          </div>
+        </div>
+      </div>
+
+    <br />
+
+    <%- include('partials/navbar', {page: ''}) %>
+    <div class="container mx-auto mt-6">
+        <table class="table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>User Agent</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% session.user.loginHistory.forEach(h => { %>
+              <tr>
+                <td><%= h.dateTime %></td>
+                <td><%= h.userAgent %></td>
+              </tr>
+              <% }) %>
+            </tbody>
+          </table>  
+    </div>
+    
+</body>
+</html>
